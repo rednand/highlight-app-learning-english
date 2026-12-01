@@ -149,3 +149,9 @@
 - [x] Badge das notificações com a silhueta da nova lâmpada
 - [x] Manifest aponta para icon-*-v5.png
 - [ ] Reinstalar o app no celular para ver o ícone novo; gerar de novo o `.aab` no PWABuilder
+
+## Ícone: versão enviada pelo usuário
+- [x] Ícone do app trocado pelo "h" branco com pinceladas amarelas no quadrado preto (recortado da imagem enviada)
+- [x] Versão maskable com margem (cabe no círculo do Android) separada da versão normal
+- [x] Badge das notificações: "h" branco
+- [ ] Reinstalar o app no celular para ver o ícone; gerar de novo o `.aab` no PWABuilder
