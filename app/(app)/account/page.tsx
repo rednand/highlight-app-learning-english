@@ -5,6 +5,8 @@ import { redirect } from "next/navigation"
 import { createClient } from "../../utils/supabase/server"
 import DeleteAccountForm from "./delete-account-form"
 import PushToggle from "../push-toggle"
+import { signOut } from "../../actions/lessons"
+import { LogOut } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Conta - Highlight",
@@ -84,6 +86,22 @@ export default async function AccountPage() {
           Receba um lembrete diário para não perder a revisão dos seus flashcards.
         </p>
         <PushToggle showLabel />
+      </section>
+
+      <section className="mb-6 rounded-2xl border border-white/5 bg-sunken p-6">
+        <h2 className="mb-2 text-base font-semibold text-white">Sair</h2>
+        <p className="mb-4 text-sm leading-relaxed text-fg-muted">
+          Sai da sua conta neste aparelho. Suas aulas e palavras continuam salvas.
+        </p>
+        <form action={signOut}>
+          <button
+            type="submit"
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-line bg-raised py-3 text-sm font-semibold text-white transition-colors hover:bg-raised-strong"
+          >
+            <LogOut size={16} />
+            Sair da conta
+          </button>
+        </form>
       </section>
 
       <section className="rounded-2xl border border-red-500/20 bg-sunken p-6">
