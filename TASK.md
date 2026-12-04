@@ -156,3 +156,6 @@
 - [x] Badge das notificações: "h" branco
 - [ ] Reinstalar o app no celular para ver o ícone; gerar de novo o `.aab` no PWABuilder
 - [x] Tela de abertura e barra de status com o amarelo do marca-texto do ícone (#F7B200) em vez do amarelo-limão (#FACC15)
+
+## Conta: botão Sair no celular
+- [x] Página Conta ganha a seção "Sair" com o botão "Sair da conta" (antes só existia no menu lateral do computador)
