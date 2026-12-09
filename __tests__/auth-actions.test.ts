@@ -36,9 +36,15 @@ describe("signInWithPassword", () => {
     expect(signIn).not.toHaveBeenCalled()
   })
 
-  it("avisa quando o e-mail ou a senha estão errados", async () => {
-    makeServer({ message: "Invalid login credentials" })
-    expect(await signInWithPassword(null, makeForm("a@b.com", "errada"))).toEqual({ error: "E-mail ou senha incorretos." })
+  it.each([
+    [{ code: "invalid_credentials" }, "E-mail ou senha incorretos."],
+    [{ code: "email_not_confirmed" }, "Esta conta ainda não foi confirmada."],
+    [{ code: "email_provider_disabled" }, "O login por e-mail está desligado."],
+    [{ code: "over_request_rate_limit" }, "Não foi possível entrar (over_request_rate_limit)."],
+    [{ message: "x" }, "Não foi possível entrar."],
+  ])("explica o erro %o", async (error, message) => {
+    makeServer(error)
+    expect(await signInWithPassword(null, makeForm("a@b.com", "errada"))).toEqual({ error: message })
   })
 
   it("entra e vai para o início", async () => {
