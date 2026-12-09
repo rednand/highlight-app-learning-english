@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "../utils/supabase/client";
 import Image from "next/image";
+import { signInWithPassword } from "../actions/auth";
 
 export default function LoginClient() {
   const router = useRouter();
+  const [showEmail, setShowEmail] = useState(false);
+  const [state, formAction, signingIn] = useActionState(signInWithPassword, null);
 
   useEffect(() => {
     const supabase = createClient();
@@ -69,6 +72,43 @@ export default function LoginClient() {
             </svg>
             Continuar com Google
           </button>
+
+          {showEmail ? (
+            <form action={formAction} className="mt-6 space-y-3">
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                placeholder="E-mail"
+                className="w-full bg-page border border-line rounded-full px-4 py-2.5 text-sm text-white placeholder:text-fg-faint outline-none focus:border-brand/50 transition-colors"
+              />
+              <input
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                placeholder="Senha"
+                className="w-full bg-page border border-line rounded-full px-4 py-2.5 text-sm text-white placeholder:text-fg-faint outline-none focus:border-brand/50 transition-colors"
+              />
+              {state?.error && <p className="text-xs text-note-red">{state.error}</p>}
+              <button
+                type="submit"
+                disabled={signingIn}
+                className="w-full bg-raised hover:bg-raised-strong disabled:opacity-40 border border-line text-white font-semibold text-sm py-3 rounded-full transition-colors"
+              >
+                {signingIn ? "Entrando…" : "Entrar"}
+              </button>
+            </form>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowEmail(true)}
+              className="mt-6 w-full text-center text-xs text-fg-dim hover:text-white transition-colors"
+            >
+              Entrar com e-mail e senha
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -159,3 +159,8 @@
 
 ## Conta: botão Sair no celular
 - [x] Página Conta ganha a seção "Sair" com o botão "Sair da conta" (antes só existia no menu lateral do computador)
+
+## Login com e-mail e senha (conta de revisão do Google Play)
+- [x] Tela de login ganha "Entrar com e-mail e senha" (só entra; não tem cadastro)
+- [x] Server Action `signInWithPassword` em `app/actions/auth.ts` com testes
+- [ ] Criar o usuário de revisão no Supabase (Authentication → Users → Add user, com "Auto Confirm")
